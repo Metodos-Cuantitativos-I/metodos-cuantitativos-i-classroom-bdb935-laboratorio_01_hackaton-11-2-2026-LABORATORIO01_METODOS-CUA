@@ -1,0 +1,59 @@
+name: Autograding Tests
+'on':
+- push
+- repository_dispatch
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: Limpieza
+      id: limpieza
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Limpieza
+        setup-command: ''
+        command: python .github/scripts/test_limpieza.py
+        timeout: 60
+        max-score: 30
+    - name: Limpieza
+      id: limpieza
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Limpieza
+        setup-command: ''
+        command: python .github/scripts/test_limpieza.py
+        timeout: 60
+        max-score: 30
+    - name: Índices
+      id: indices
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Índices
+        setup-command: ''
+        command: python .github/scripts/test_indices.py
+        timeout: 60
+        max-score: 30
+    - name: Visualización
+      id: visualizacion
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Visualización
+        setup-command: ''
+        command: python .github/scripts/test_visualizacion.py
+        timeout: 60
+        max-score: 30
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        LIMPIEZA_RESULTS: "${{steps.limpieza.outputs.result}}"
+        INDICES_RESULTS: "${{steps.indices.outputs.result}}"
+        VISUALIZACION_RESULTS: "${{steps.visualizacion.outputs.result}}"
+      with:
+        runners: limpieza,limpieza,indices,visualizacion
